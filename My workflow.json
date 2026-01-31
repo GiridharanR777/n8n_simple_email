@@ -1,0 +1,427 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Test Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name"
+            },
+            {
+              "fieldLabel": "Last Name"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "occupation",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "student"
+                  },
+                  {
+                    "option": "engineer"
+                  },
+                  {
+                    "option": "medicine"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "625ca15f-25aa-44d7-b90f-f97c225677c5",
+      "name": "On form submission",
+      "webhookId": "c401e4f5-5639-442e-afc4-18e46ad9b667"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1-0DTGNFmqHCCGPPqNcnXsDKij-n8tzXMTOXT5o6Ujn8",
+          "mode": "list",
+          "cachedResultName": "Test spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-0DTGNFmqHCCGPPqNcnXsDKij-n8tzXMTOXT5o6Ujn8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-0DTGNFmqHCCGPPqNcnXsDKij-n8tzXMTOXT5o6Ujn8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First name": "={{ $json['First Name'] }}",
+            "Last name": "={{ $json['Last Name'] }}",
+            "Email": "={{ $json.email }}",
+            "Occupation": "={{ $json.occupation }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "First name",
+              "displayName": "First name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last name",
+              "displayName": "Last name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Occupation",
+              "displayName": "Occupation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "69ec2a75-177e-4448-a200-4739ffe41977",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SuY1mwJtfXCFeSGS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4845f4ae-975b-41d6-8b0f-f3ed2920c9b1",
+              "leftValue": "={{ $json.Occupation }}",
+              "rightValue": "student",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "cd266acd-8375-45d6-a413-0826c689d69e",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Occupation }}",
+                    "rightValue": "engineer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3ac93c0d-03a3-474d-8289-d751f069f639"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ecf22eb-0a62-4eff-b019-a836dbb2bb88",
+                    "leftValue": "={{ $json.Occupation }}",
+                    "rightValue": "medicine",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "42e09d86-091e-4330-97ec-736cbeb9ebb9",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Hello",
+        "message": "Engineer lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "2af83fd1-5aff-418e-91d4-4e47c9b12327",
+      "name": "Send a message",
+      "webhookId": "4e3e9557-8ab1-403c-a943-e458f94f8745",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6sT7FXzQCtCnQvqF",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Hello",
+        "message": "Doctor lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        96
+      ],
+      "id": "87058611-7be6-4b10-8c1a-c6be202d978c",
+      "name": "Send a message1",
+      "webhookId": "4e3e9557-8ab1-403c-a943-e458f94f8745",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6sT7FXzQCtCnQvqF",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1088,
+        0
+      ],
+      "id": "6deaee28-b09e-4ecd-82dc-6bd5ffab3f95",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "john@gmail.com",
+        "subject": "Hello lead",
+        "message": "you have a new lead message",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "6c1fc8e3-6040-4688-8731-0ae67f7fd1a2",
+      "name": "Send a message2",
+      "webhookId": "ecb19ad3-5e3d-4aba-8747-2a5fd982b421",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6sT7FXzQCtCnQvqF",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "First Name": "john",
+          "Last Name": "ab",
+          "email": "john@gmail.com",
+          "occupation": "engineer",
+          "submittedAt": "2026-01-31T15:48:52.183+05:30",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "222ba5d7-50e7-4225-87e6-95f6f4b4f2d4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8f072a04acd912f1b2c6cbb3b930c3057a120ffd29147b9594a7ab5f2381aad7"
+  },
+  "id": "1mFg43o-YVVF9aAQe-e43",
+  "tags": []
+}
